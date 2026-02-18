@@ -31,4 +31,11 @@ public class CalculoBoletoController {
         var boletoCalculado = calculoBoletoPort.executar(boleto.getCodigo(), boleto.getDataPagamento());
         return ResponseEntity.ok(mapper.toDTO(boletoCalculado));
     }
+
+    @GetMapping("/calculo")
+    @Operation(summary = "CConsulta boleto")
+    public ResponseEntity<CalculoBoletoResponse> calcularBoleto(@Valid @RequestBody CalculoBoletoRequest boleto) {
+        var boletoCalculado = calculoBoletoPort.executar(boleto.getCodigo(), boleto.getDataPagamento());
+        return ResponseEntity.ok(mapper.toDTO(boletoCalculado));
+    }
 }
